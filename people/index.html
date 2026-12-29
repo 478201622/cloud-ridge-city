@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ece7d9">
+<meta name="description" content="抱卷下阶，南桥让担。拖动白线，看看山城里 57 位居民在同一刻的两版身段。">
+<title>人物入景 · 云脊栈城 · 长卷人间</title>
+<link rel="icon" href="../seal.svg">
+<style>
+:root{color-scheme:light;--paper:#f6f2e7;--ink:#1c3935;--warm:#953922;--faint:#d4cfc0;--muted:#60655a;--song:"Songti SC",STSong,SimSun,serif}
+*{box-sizing:border-box}
+body{font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(115deg,#eee7d7,transparent 40%,#ebe7d9),var(--paper);margin:0;min-height:100vh}
+main,header{margin:auto;width:min(94vw,calc(125vh + 285px),1660px)}
+a,button,select{cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+a:hover{color:var(--warm);text-decoration:underline;text-underline-offset:5px}
+button,select{background:none;border:1px solid var(--faint);padding:0 13px;height:39px;border-radius:3px}
+button:hover,select:hover{border-color:#a87459;color:var(--warm)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+[hidden]{display:none!important}
+header,nav,.brand,.cap,.person,.controls,.choices,.meta,.actions,.foot,.tabs{display:flex;align-items:center}
+header{border-bottom:1px solid #c6bfaa;justify-content:space-between;height:clamp(58px,8vh,84px)}
+.brand{font:21px var(--song);letter-spacing:.15em;gap:13px}
+.brand img{width:31px}nav{font-size:14px;gap:clamp(15px,2vw,38px)}
+nav a:last-child{color:var(--warm)}
+.cap{gap:18px;padding:clamp(12px,2.5vh,28px) 0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--song);font-weight:400}
+h1{font-size:clamp(30px,2.7vw,46px);letter-spacing:.14em;line-height:1.25}
+.cap .edition{padding-left:18px;border-left:1px solid var(--faint);color:var(--muted);font-size:13px;letter-spacing:.15em}
+.person{gap:6px;margin-left:auto}
+.person select{font:16px var(--song);background:#fffdf870;max-width:265px}
+.person button{font:28px/1 Georgia,serif;min-width:40px;padding:0 8px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) clamp(258px,21vw,335px);box-shadow:0 7px 27px #222b2110;border:1px solid #cfc8b7;background:#faf7ef}
+.shot{position:relative;aspect-ratio:16/9;background:#13312d;isolation:isolate;overflow:hidden;--x:29%;user-select:none}
+.shot img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.shot[aria-busy=true] img,.shot[aria-busy=true] .line,.shot[aria-busy=true] .label{visibility:hidden}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff3da;text-align:center;padding:15px;z-index:4}
+#load button{color:inherit;margin:10px}
+.label{position:absolute;top:4%;left:2.2%;padding:4px 12px;background:#102723c4;backdrop-filter:blur(6px);border-radius:2px;color:#fff5df;font:15px/1.6 var(--song);letter-spacing:.1em}
+.label i{font:12px Georgia,serif;letter-spacing:.05em;color:#e6d4b7}
+#nowLabel{left:auto;right:2.2%}
+#slider{position:absolute;inset:0;opacity:0;cursor:ew-resize;touch-action:pan-y;width:100%;height:100%;margin:0}
+.shot:has(#slider:focus-visible){outline:3px solid #edc486;outline-offset:-4px}
+.line{position:absolute;inset:0 auto 0 var(--x);width:2px;background:#fffef1;box-shadow:0 0 9px #112e31a1;pointer-events:none}
+.line svg{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);width:clamp(32px,3.7vw,50px);filter:drop-shadow(0 2px 5px #0004)}
+figcaption.controls{min-height:61px;padding:10px 16px;gap:16px;color:var(--muted);font-size:13px}
+.choices{gap:0}
+.choices button{border-radius:0;font-size:14px;height:37px;min-width:68px}
+.choices button+button{border-left-width:0}
+.controls a{margin-left:auto;white-space:nowrap}
+aside{padding:clamp(18px,2.1vw,37px);border-left:1px solid var(--faint);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.6vh,34px);background:linear-gradient(140deg,#f3edde96,#fbf8ee)}
+.meta{justify-content:space-between;gap:10px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+#code{font:italic 18px Georgia,serif;color:var(--warm)}
+h2{font-size:clamp(26px,2.2vw,41px);letter-spacing:.06em;line-height:1.4;margin-bottom:10px}
+#story{line-height:1.9;letter-spacing:.04em;font-family:var(--song);font-size:clamp(16px,1.11vw,19px)}
+.measure{padding-top:16px;border-top:1px solid var(--faint);font-size:13px;color:var(--muted)}
+.measure p:first-child{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px}
+.measure strong{font:30px Georgia,serif;color:var(--ink)}
+.measure #ratioNew{color:var(--warm)}
+.measure .unit{margin-top:8px;font-size:12px}
+.actions{gap:14px;flex-wrap:wrap;font-size:14px}
+.actions a:first-child{color:#fff4db;background:var(--warm);padding:10px 19px;border-radius:3px;letter-spacing:.08em}
+.foot{gap:11px 19px;padding:22px 0 32px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.foot strong{font:20px var(--song);color:var(--ink);letter-spacing:.06em}
+.foot a{white-space:nowrap}
+.foot a[aria-current]{color:var(--warm);border-bottom:1px solid var(--warm)}
+.foot .all{margin-left:auto;color:var(--warm)}
+details{border-block:1px solid var(--faint);padding:17px 0 21px;margin-bottom:40px}
+summary{cursor:pointer;font:22px var(--song);letter-spacing:.13em}
+summary small{font:13px sans-serif;letter-spacing:normal;margin-left:12px;color:var(--muted)}
+.studies{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:clamp(25px,4vw,68px);padding:24px 0;align-items:center}
+#studyImg{display:block;width:100%;object-fit:contain;max-height:76vh}
+#film{display:block;width:100%;max-height:76vh;background:#182d2c}
+h3{font-size:28px;letter-spacing:.13em;margin-bottom:13px}
+.studies p{font:17px/1.95 var(--song);margin-bottom:17px}
+.tabs{flex-wrap:wrap;gap:6px;margin:22px 0}
+.tabs button{font-size:14px}
+.studies a,.credit{font-size:13px;color:var(--warm)}
+@media(max-aspect-ratio:17/10) and (max-height:800px){header{height:58px}.cap{padding:14px 0}}
+@media(max-width:1050px){
+ .controls .tip{display:none}
+ .person select{max-width:228px}aside{gap:17px;padding:18px}
+ .measure strong{font-size:26px}
+}
+@media(max-width:885px){
+ main,header{width:94vw}header{height:60px}.brand{font-size:18px;gap:8px}.brand img{width:25px}
+ .spread{grid-template-columns:100%}
+ aside{border-left:0;border-top:1px solid var(--faint);display:grid;grid-template-columns:minmax(0,1fr) 225px;align-items:center;gap:8px 22px;padding:20px}
+ .meta{justify-content:flex-start}#code{font-size:15px}
+ .context{grid-column:1;grid-row:2/4}h2{margin-bottom:5px}.measure{grid-column:2;grid-row:1/3;border:0;padding:0}
+ .actions{grid-column:2;grid-row:3;margin-top:6px}.edition{display:none}
+ .foot .all{display:none}.cap{padding:15px 0;gap:8px}figcaption.controls{min-height:52px;padding:8px 12px}
+ .controls .tip{display:block}
+ .studies{grid-template-columns:100%}.studies h3{font-size:23px}
+}
+@media(max-width:610px){
+ .brand{font-size:16px;letter-spacing:.04em}nav{font-size:13px;gap:13px}.brand img{width:24px}
+ .cap{flex-wrap:wrap;padding:13px 0}.cap .edition{display:inline-block;font-size:12px;padding-left:10px;letter-spacing:.04em}
+ h1{font-size:25px}.person{width:100%;margin:4px 0 0}.person select{flex:1;min-width:0;max-width:none;font-size:16px}
+ .label{font-size:13px;padding:2px 6px}.label i{font-size:10px}
+ .choices button{min-width:50px;font-size:13px;padding:0 11px;height:35px}.controls .tip{display:none}
+ .controls a{font-size:12px}figcaption.controls{gap:6px;padding:9px}
+ aside{display:flex;align-items:stretch;padding:16px 17px 18px;gap:11px}.meta{justify-content:space-between}
+ .actions{margin:0}h2{font-size:25px}#story{font-size:16px;line-height:1.55}
+ .measure{padding:10px 0 0;border-top:1px solid var(--faint)}.measure p:first-child{justify-content:flex-start;gap:12px}.measure .unit{margin-top:2px}
+ .foot{gap:10px 15px;padding:18px 0;font-size:13px}.foot strong{font-size:17px}.foot a{padding:3px 0}
+ summary{font-size:19px}summary small{font-size:12px;margin-left:7px}
+}
+@media(max-width:378px){.brand span{display:none}.measure p:first-child{gap:8px}.choices button{padding:0 7px}summary small{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="../"><img alt="" src="../seal.svg"><span>云脊栈城</span></a>
+ <nav aria-label="翻阅"><a href="../views/">山城十二景</a><a href="#study" id="plateLink">古画与身段</a><a href="../assets/handscroll.8af3091b1f03.mp4" id="playClip">短片 24 秒 ↗</a></nav>
+</header>
+<main>
+ <div class="cap"><h1>人物入景</h1><span class="edition">长卷人间　·　五十七人</span>
+  <div class="person"><button id="prev" aria-label="上一位">‹</button><select aria-label="选择人物" id="cast"></select><button id="next" aria-label="下一位">›</button></div>
+ </div>
+ <div class="spread">
+  <figure>
+   <div class="shot" id="shot" aria-busy="true">
+    <img width="1280" height="720" id="now" alt="今稿"><img width="1280" height="720" id="old" alt="前稿">
+    <div class="label" id="oldLabel">前稿 <i>C05</i></div><div class="label" id="nowLabel">今稿 <i>C06</i></div>
+    <div class="line" id="line"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff9ea"/><path d="M16 15l-5 5 5 5m8-10 5 5-5 5" fill="none" stroke="#21423c" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+    <input aria-label="左右拖动，比较前稿和今稿" id="slider" type="range" min="0" max="100" value="29">
+    <div id="load" role="status"><div><span id="loadText">正在展开画页</span><button hidden id="retry">重试</button></div></div>
+   </div>
+   <figcaption class="controls">
+    <div class="choices"><button data-pos="100">前稿</button><button data-pos="29">对照</button><button data-pos="0">今稿</button></div>
+    <span class="tip">左右拖动白线，比较同一时刻</span>
+    <a id="full" href="../assets/portrait-w49-06.bd0cdc9c6c1d.webp">今稿原图 ↗</a>
+   </figcaption>
+  </figure>
+  <aside aria-live="polite">
+   <div class="meta"><span id="code">W49</span><span id="location">天池书阁</span></div>
+   <div class="context"><h2 id="who">抱卷入阁</h2><p id="story">石阶还有几级，过了水榭就可以把书放下了。</p></div>
+   <div class="measure">
+    <p>前稿 <strong id="ratioOld">5.09</strong>　⟶　今稿 <strong id="ratioNew">7.23</strong></p>
+    <p class="unit">站姿头身比，发髻和帽子另计。</p>
+   </div>
+   <div class="actions"><a id="enter" href="../#W49~0,1,0,100,30.875">到此处 ↗</a><a id="walk" href="../#walkW49">跟着走 ↗</a></div>
+  </aside>
+ </div>
+ <div class="foot" id="picks"><strong>选看</strong><a href="#W49">抱卷入阁</a><a href="#W35">南桥送伞</a><a href="#W36">挑水让担</a><a href="#P2">檐下点梅</a><a href="#W11">同扶一尺</a><a href="#W43">西峰采茶</a><a class="all" href="../#72">看九段相遇 ↗</a></div>
+ <details id="study">
+  <summary>古画与身段 <small>四张图版与一段短片</small></summary>
+  <div class="studies">
+   <div><a id="largePlate"><img id="studyImg" alt="古画与身段"></a><video id="film" src="../assets/handscroll.8af3091b1f03.mp4" hidden muted controls playsinline preload="none" aria-label="古画与身段，24 秒无声对照"></video></div>
+   <div><h3 id="plateTitle">抱卷入阁</h3>
+    <p id="studyText"></p>
+    <div class="tabs"><button>正面</button><button>侧影</button><button>送伞</button><button>挑水</button><button>短片 24 秒</button></div>
+    <p>从颅顶量到下颏，算一个头长。城里五十七人的站姿平均由 5.15 头身变为 7.07 头身。长卷中人的颅顶与足底有遮挡，画上的刻度只作目测参考。</p>
+    <div class="credit"><a href="https://www.dpm.org.cn/collection/paint/228200.html">故宫博物院藏《韩熙载夜宴图》卷</a>　<a href="https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg">图版出处 ↗</a></div>
+   </div>
+  </div>
+ </details>
+ <noscript>请启用脚本以切换人物，或直接对照 <a href="../assets/portrait-w49-05.d3223cb997ca.webp">抱卷人前稿</a> 和 <a href="../assets/portrait-w49-06.bd0cdc9c6c1d.webp">今稿</a>。</noscript>
+</main>
+<script>
+'use strict'
+const people=[{"id":"W49","name":"抱卷入阁","loc":"天池书阁","desc":"石阶还有几级，过了水榭就可以把书放下了。","view":"W49~0,1,0,100,30.875","walk":true,"pics":["../assets/portrait-w49-05.d3223cb997ca.webp","../assets/portrait-w49-06.bd0cdc9c6c1d.webp"],"a":5.09387,"b":7.22501},{"id":"W35","name":"南桥 · 送伞人","loc":"双瀑茶市","desc":"慢一点，伞沿再高些就看得见两道瀑布了。","view":"W35~0,1,0,100,3.375","walk":true,"pics":["../assets/portrait-w35-05.0c9731d071fe.webp","../assets/portrait-w35-06.3fe73b543b3f.webp"],"a":5.19133,"b":7.15671},{"id":"W36","name":"南桥 · 挑水人","loc":"双瀑茶市","desc":"到桥头先收住步子，等桶里的水晃过去。","view":"W36~0,1,0,100,21.875","walk":true,"pics":["../assets/portrait-w36-05.624446299ed2.webp","../assets/portrait-w36-06.23a7dd56ea07.webp"],"a":5.09387,"b":6.99186},{"id":"P2","name":"沈阿禾","loc":"油纸伞坊","desc":"持伞点彩","view":"npc1~0,0,0,100,2.54","walk":false,"pics":["../assets/portrait-p2-05.c7e294a1109f.webp","../assets/portrait-p2-06.176dd2f874d2.webp"],"a":5.20701,"b":7.15},{"id":"W11","name":"伞坊量篾学徒","loc":"吊脚栈城","desc":"你帮我按住那头，我在红线这儿做个记号。","view":"W11~0,1,0,100,0.75","walk":false,"pics":["../assets/portrait-w11-05.e5ef68ad6165.webp","../assets/portrait-w11-06.68478af2ab14.webp"],"a":5.19133,"b":7.1605},{"id":"W17","name":"看戏的茶客","loc":"七峰廊桥","desc":"鼓点都落了两下，我这盏茶还热着呢。","view":"W17~0,1,0,100,7.5","walk":false,"pics":["../assets/portrait-w17-05.0bfcc7e0e6ab.webp","../assets/portrait-w17-06.19484754bab6.webp"],"a":5.19133,"b":6.84035},{"id":"W43","name":"西峰采茶归来","loc":"七峰廊桥","desc":"这一段上坡陡，茶篓贴着背才好走。","view":"W43~0,1,0,100,39.875","walk":true,"pics":["../assets/portrait-w43-05.e8686b9f0f64.webp","../assets/portrait-w43-06.7678279301ee.webp"],"a":5.19133,"b":7.04425},{"id":"P3","name":"周老班主","loc":"古戏台","desc":"幕后操影","view":"npc2~0,0,0,100,3.45","walk":false,"pics":["../assets/portrait-p3-05.1a2b60f7992a.webp","../assets/portrait-p3-06.316e2c8064df.webp"],"a":5.14151,"b":6.91},{"id":"P1","name":"顾远山","loc":"东峰驿站","desc":"山间送信","view":"npc0~0,0,0,100,1.86","walk":false,"pics":["../assets/portrait-p1-05.e6b3cae7bf8e.webp","../assets/portrait-p1-06.cd60d52c7dd1.webp"],"a":5.14151,"b":6.97},{"id":"P4","name":"阿青","loc":"水帘茶肆","desc":"奉茶","view":"npc3~0,0,0,100,4.05","walk":false,"pics":["../assets/portrait-p4-05.fd76bff739d9.webp","../assets/portrait-p4-06.c4f56172afed.webp"],"a":5.29126,"b":7.08999},{"id":"P5","name":"陆婆婆","loc":"晒秋阁","desc":"整匾","view":"npc4~0,0,0,100,2.59","walk":false,"pics":["../assets/portrait-p5-05.24f3c7918921.webp","../assets/portrait-p5-06.be4a2c0d4cdf.webp"],"a":5.24038,"b":6.82},{"id":"P6","name":"宋怀谷","loc":"藏书阁","desc":"守卷","view":"npc5~0,0,0,100,2.22","walk":false,"pics":["../assets/portrait-p6-05.545e2757da3f.webp","../assets/portrait-p6-06.2819ff1e6853.webp"],"a":5.06192,"b":6.99001},{"id":"P7","name":"阿木","loc":"渡口木埠","desc":"执篙","view":"npc6~0,0,0,100,3.16","walk":false,"pics":["../assets/portrait-p7-05.0fe54b0e74a5.webp","../assets/portrait-p7-06.31540126460f.webp"],"a":5.15773,"b":7.18},{"id":"P8","name":"林秋","loc":"花草纸坊","desc":"看纸","view":"npc7~0,0,0,100,3.75","walk":false,"pics":["../assets/portrait-p8-05.38691aa9ec8e.webp","../assets/portrait-p8-06.acf3285ed356.webp"],"a":5.15773,"b":7.13001},{"id":"W01","name":"研石色的摊主","loc":"双瀑茶市","desc":"罐子里这抹青，是拿山脚的石头一点点磨出来的。","view":"W01~0,1,0,100,9.375","walk":false,"pics":["../assets/portrait-w01-05.6ed8f52d42d7.webp","../assets/portrait-w01-06.64b6c81f0d37.webp"],"a":5.29259,"b":7.13111},{"id":"W02","name":"胡饼铺帮厨","loc":"双瀑茶市","desc":"胡饼刚翻面。等芝麻香起来再趁热吃。","view":"W02~0,1,0,100,8.875","walk":false,"pics":["../assets/portrait-w02-05.09682aeb6758.webp","../assets/portrait-w02-06.f01792ad3df1.webp"],"a":5.29259,"b":6.86378},{"id":"W03","name":"茶铺门前的客人","loc":"双瀑茶市","desc":"茶还烫着，正好在门口听会儿水声。","view":"W03~0,1,0,100,6.75","walk":false,"pics":["../assets/portrait-w03-05.ba48c887635b.webp","../assets/portrait-w03-06.61399abbdf6b.webp"],"a":5.19133,"b":6.89283},{"id":"W04","name":"提酒伙计","loc":"双瀑茶市","desc":"沿着水帘往里走，红封泥的那坛是新开的。","view":"W04~0,1,0,100,5.375","walk":false,"pics":["../assets/portrait-w04-05.09dc13d4069f.webp","../assets/portrait-w04-06.5e3ce6b1a859.webp"],"a":5.19133,"b":7.11669},{"id":"W05","name":"码头货郎","loc":"双瀑茶市","desc":"这背篓空了，刚好能捎些山货上去。","view":"W05~0,1,0,100,1.875","walk":false,"pics":["../assets/portrait-w05-05.da0ce71b9f49.webp","../assets/portrait-w05-06.b42f4546b2d8.webp"],"a":5.09387,"b":7.07203},{"id":"W06","name":"西桥观瀑人","loc":"双瀑茶市","desc":"从这道栏杆看，水雾里藏着一道小彩虹。","view":"W06~0,1,0,100,0.375","walk":false,"pics":["../assets/portrait-w06-05.23181105d739.webp","../assets/portrait-w06-06.c0ae3576aeee.webp"],"a":5.29259,"b":7.09932},{"id":"W07","name":"巡街送信人","loc":"双瀑茶市","desc":"信封不能沾水，我替你收进匣子里。","view":"W07~0,1,0,100,13.375","walk":true,"pics":["../assets/portrait-w07-05.036d89b00d5a.webp","../assets/portrait-w07-06.be176a1f72dd.webp"],"a":5.09387,"b":6.87941},{"id":"W08","name":"西街送茶人","loc":"吊脚栈城","desc":"靠外的一盏淡些，留给刚爬上坡的人。","view":"W08~0,1,0,100,11.75","walk":false,"pics":["../assets/portrait-w08-05.d578100379b4.webp","../assets/portrait-w08-06.b1d905e9511a.webp"],"a":5.29259,"b":7.09523},{"id":"W09","name":"茶摊掌柜","loc":"吊脚栈城","desc":"先暖暖手。西街的风从窗缝里钻进来，可凉了。","view":"W09~0,1,0,100,4.2","walk":false,"pics":["../assets/portrait-w09-05.25044e48cb08.webp","../assets/portrait-w09-06.410921151eb0.webp"],"a":5.29259,"b":6.99463},{"id":"W10","name":"溪口挑水人","loc":"吊脚栈城","desc":"两桶水挑得一样满，走过石阶才稳。","view":"W10~0,1,0,100,4.875","walk":false,"pics":["../assets/portrait-w10-05.0923c9c67cf4.webp","../assets/portrait-w10-06.fa0b8fe8b903.webp"],"a":5.19133,"b":7.02718},{"id":"W12","name":"晒谷帮工","loc":"吊脚栈城","desc":"谷子要翻个面，背阴那层也得晒透。","view":"W12~0,1,0,100,6.375","walk":false,"pics":["../assets/portrait-w12-05.3feed68d0373.webp","../assets/portrait-w12-06.4e436002d6d6.webp"],"a":5.19133,"b":7.04273},{"id":"W13","name":"晒纸学徒","loc":"吊脚栈城","desc":"把这卷纸迎着光展开，连花瓣的细脉都看得清。","view":"W13~0,1,0,100,6.375","walk":false,"pics":["../assets/portrait-w13-05.7659eef48f9a.webp","../assets/portrait-w13-06.c85a475d1d15.webp"],"a":5.09387,"b":7.12435},{"id":"W14","name":"垂柳下的行商","loc":"吊脚栈城","desc":"柳枝滴过水，把伞往外斜一点就好。","view":"W14~0,1,0,100,5.875","walk":false,"pics":["../assets/portrait-w14-05.435c0a6f7364.webp","../assets/portrait-w14-06.5e06ed17d12b.webp"],"a":5.29259,"b":6.99601},{"id":"W15","name":"西廊巡桥人","loc":"七峰廊桥","desc":"桥板还没干，提灯过来靠里走。","view":"W15~0,1,0,100,3.875","walk":false,"pics":["../assets/portrait-w15-05.aad62a9f8d88.webp","../assets/portrait-w15-06.bd2ea720f516.webp"],"a":5.09387,"b":7.00894},{"id":"W16","name":"送竹篮的山民","loc":"七峰廊桥","desc":"桥东有鲜果，竹篓底还垫着湿叶子。","view":"W16~0,1,0,100,7.875","walk":false,"pics":["../assets/portrait-w16-05.b05110bf0655.webp","../assets/portrait-w16-06.0a5f1854aba3.webp"],"a":5.19133,"b":7.0459},{"id":"W18","name":"守场的鼓手","loc":"七峰廊桥","desc":"小鼓敲两下，幕布后头就知道该举影偶了。","view":"W18~0,1,0,100,5.55","walk":false,"pics":["../assets/portrait-w18-05.0a2552badbb1.webp","../assets/portrait-w18-06.f8deacd54f86.webp"],"a":5.19133,"b":6.88144},{"id":"W19","name":"收布的染匠","loc":"七峰廊桥","desc":"晾布别收得太早，等这阵风把水汽带走。","view":"W19~0,1,0,100,5.875","walk":false,"pics":["../assets/portrait-w19-05.274b0c50b353.webp","../assets/portrait-w19-06.45b644b6a7df.webp"],"a":5.09387,"b":7.21299},{"id":"W20","name":"送信的脚夫","loc":"七峰廊桥","desc":"驿亭的铜铃一响，就该来取回信了。","view":"W20~0,1,0,100,7.375","walk":false,"pics":["../assets/portrait-w20-05.d942a43b6631.webp","../assets/portrait-w20-06.f73872424017.webp"],"a":5.19133,"b":7.11294},{"id":"W21","name":"送茶上山的茶农","loc":"七峰廊桥","desc":"茶树藏在石头缝里，采一篓得爬好几道坡。","view":"W21~0,1,0,100,7.375","walk":false,"pics":["../assets/portrait-w21-05.5a4609b79185.webp","../assets/portrait-w21-06.30e4beee8406.webp"],"a":5.09387,"b":6.91815},{"id":"W22","name":"西站修木匠","loc":"汲云双轮","desc":"这把刨子要顺着木纹推，车厢的扶手才光滑。","view":"W22~0,1,0,100,11.875","walk":false,"pics":["../assets/portrait-w22-05.cd5708c17208.webp","../assets/portrait-w22-06.0ec58587fe0c.webp"],"a":5.09387,"b":6.91956},{"id":"W23","name":"西站候车药商","loc":"汲云双轮","desc":"闻到药香了吧？等车停稳了，我再把背篓放下。","view":"W23~0,1,0,100,8.45","walk":false,"pics":["../assets/portrait-w23-05.ec23d946de4c.webp","../assets/portrait-w23-06.1241bda8a48f.webp"],"a":5.0,"b":7.13402},{"id":"W24","name":"东站换绳工","loc":"汲云双轮","desc":"东站到了。包裹送去那头，别绊着地上的绳。","view":"W24~0,1,0,100,9.86","walk":false,"pics":["../assets/portrait-w24-05.2ca5ce1c701f.webp","../assets/portrait-w24-06.3f2cdbf0c269.webp"],"a":5.09387,"b":7.09496},{"id":"W25","name":"东台递信人","loc":"汲云双轮","desc":"信包在锦缎里，搭这趟缆车，天黑前就能送到。","view":"W25~0,1,0,100,0.375","walk":false,"pics":["../assets/portrait-w25-05.c994e0e4e7a2.webp","../assets/portrait-w25-06.5268b1f418ff.webp"],"a":5.09387,"b":7.22501},{"id":"W26","name":"水轮巡槽工","loc":"汲云双轮","desc":"槽板上这道新水痕，比昨天又高了一寸。","view":"W26~0,1,0,100,10.875","walk":false,"pics":["../assets/portrait-w26-05.20d3f5effcf1.webp","../assets/portrait-w26-06.c35d1c053ad2.webp"],"a":5.0,"b":7.02337},{"id":"W27","name":"上台巡风人","loc":"汲云双轮","desc":"看这两条风绳。等风小些，我就给下头打个信号。","view":"W27~0,1,0,100,1.875","walk":false,"pics":["../assets/portrait-w27-05.a464ac6ca007.webp","../assets/portrait-w27-06.ff942dc16232.webp"],"a":5.19133,"b":6.96722},{"id":"W28","name":"下台掌灯人","loc":"汲云双轮","desc":"轮轴上的油刚添过，这一盏照着回去的路。","view":"W28~2,3,0,100,1.875","walk":false,"pics":["../assets/portrait-w28-05.b55e453ac171.webp","../assets/portrait-w28-06.93d8c1d497a5.webp"],"a":5.09387,"b":7.22501},{"id":"W29","name":"展卷校图人","loc":"天池书阁","desc":"这道墨线是从桥心量起的，还要补上最后一级石阶。","view":"W29~0,1,0,100,10.375","walk":false,"pics":["../assets/portrait-w29-05.4d5625733ff9.webp","../assets/portrait-w29-06.4abdebb10f27.webp"],"a":5.0,"b":7.22501},{"id":"W30","name":"汲泉客","loc":"天池书阁","desc":"泉水装进小陶瓮，带到阁里正好煮茶。","view":"W30~0,1,0,100,7.875","walk":false,"pics":["../assets/portrait-w30-05.d4b3e175bfc2.webp","../assets/portrait-w30-06.1c89c3e42c4e.webp"],"a":5.19133,"b":7.03524},{"id":"W31","name":"理书童","loc":"天池书阁","desc":"这摞里有旧桥图，我夹了张纸条。","view":"W31~0,1,0,100,7.61","walk":false,"pics":["../assets/portrait-w31-05.e5cc3efa2fbc.webp","../assets/portrait-w31-06.1f6e421aef64.webp"],"a":5.29259,"b":6.97196},{"id":"W32","name":"巡阁书吏","loc":"天池书阁","desc":"这层回廊最安静，翻页声比风声还清楚。","view":"W32~0,1,0,100,17.375","walk":true,"pics":["../assets/portrait-w32-05.a0146f003d78.webp","../assets/portrait-w32-06.7c12c486d899.webp"],"a":5.0,"b":7.17873},{"id":"W33","name":"晒书人","loc":"天池书阁","desc":"纸页得避开直晒，挪到檐口这边就好。","view":"W33~0,1,0,100,5.375","walk":false,"pics":["../assets/portrait-w33-05.d332824cf640.webp","../assets/portrait-w33-06.5273050dc18f.webp"],"a":5.09387,"b":7.22501},{"id":"W34","name":"候风学徒","loc":"天池书阁","desc":"风从湖面来，等会儿铜铎就该响了。","view":"W34~0,1,0,100,7.875","walk":false,"pics":["../assets/portrait-w34-05.ba774609bca4.webp","../assets/portrait-w34-06.e2911f142a19.webp"],"a":5.09387,"b":7.22501},{"id":"W37","name":"水帘下送茶","loc":"双瀑茶市","desc":"热茶送到长街那头，回来正好添一壶。","view":"W37~0,1,0,100,14.375","walk":true,"pics":["../assets/portrait-w37-05.d2b24afd5559.webp","../assets/portrait-w37-06.455895aa4272.webp"],"a":5.19133,"b":7.20898},{"id":"W38","name":"给伞坊送竹篾","loc":"吊脚栈城","desc":"竹条要趁湿弯，折断一根可就少了一道伞骨。","view":"W38~0,1,0,100,13.1","walk":true,"pics":["../assets/portrait-w38-05.f8cb0939a9b8.webp","../assets/portrait-w38-06.8cf1379546be.webp"],"a":5.19133,"b":7.03823},{"id":"W39","name":"留白入册","loc":"吊脚栈城","desc":"这一摞夹了花瓣的纸，迎光看看最清楚。","view":"W39~0,1,0,100,28.875","walk":true,"pics":["../assets/portrait-w39-05.ab63c3f5ee81.webp","../assets/portrait-w39-06.613bc3d96757.webp"],"a":5.19133,"b":7.10057},{"id":"W40","name":"过街布商","loc":"吊脚栈城","desc":"布包窄一点，过檐下就不怕蹭到柱子。","view":"W40~0,1,0,100,4.375","walk":true,"pics":["../assets/portrait-w40-05.dbdc92e5bff6.webp","../assets/portrait-w40-06.175a465009ff.webp"],"a":5.09387,"b":7.09165},{"id":"W41","name":"西廊添灯","loc":"七峰廊桥","desc":"西边廊桥快暗了，我去给云团照路。","view":"W41~2,3,0,100,29.875","walk":true,"pics":["../assets/portrait-w41-05.e3a4752c5821.webp","../assets/portrait-w41-06.fb387b6d53ae.webp"],"a":5.09387,"b":7.18845},{"id":"W42","name":"东廊传书","loc":"七峰廊桥","desc":"过了这座桥就到驿亭，信匣得靠紧背上。","view":"W42~0,1,0,100,18.875","walk":true,"pics":["../assets/portrait-w42-05.62f2b960349c.webp","../assets/portrait-w42-06.7de7e9ab94af.webp"],"a":5.09387,"b":7.18597},{"id":"W44","name":"驿道来信","loc":"七峰廊桥","desc":"桥板中间最稳，落脚轻点就能听见水声。","view":"W44~0,1,0,100,31.375","walk":true,"pics":["../assets/portrait-w44-05.7c7a378fc78c.webp","../assets/portrait-w44-06.0a8e519926e4.webp"],"a":5.19133,"b":7.14821},{"id":"W45","name":"东山寻药","loc":"七峰廊桥","desc":"采到的药草还带露，得赶紧摊到匾里。","view":"W45~0,1,0,100,31.375","walk":true,"pics":["../assets/portrait-w45-05.977c3881afda.webp","../assets/portrait-w45-06.e4fd9b5c7733.webp"],"a":5.0,"b":6.99227},{"id":"W46","name":"赴天池的花篮","loc":"七峰廊桥","desc":"这只花篮春天装杜鹃，今儿给书阁送一篮新果。","view":"W46~0,1,0,100,13.375","walk":true,"pics":["../assets/portrait-w46-05.2fbc92c1afef.webp","../assets/portrait-w46-06.3eb4fd5a88c5.webp"],"a":5.19133,"b":7.17423},{"id":"W47","name":"起程前的告别","loc":"汲云双轮","desc":"我往西边去。等缆车回来，给你带点新茶。","view":"W47~0,1,0,100,3.38","walk":true,"pics":["../assets/portrait-w47-05.c7d145869b70.webp","../assets/portrait-w47-06.d5a394c26efc.webp"],"a":5.09387,"b":6.99866},{"id":"W48","name":"木车下来的旅客","loc":"汲云双轮","desc":"缆车在云里走了一程，包上都沾了小水珠。","view":"W48~0,1,0,100,60.375","walk":true,"pics":["../assets/portrait-w48-05.c945c2d95320.webp","../assets/portrait-w48-06.f005e84ad457.webp"],"a":5.09387,"b":7.18811}], plates=["../assets/study-1.de9e9e8a1053.jpg","../assets/study-2.dec1bce97632.jpg","../assets/study-3.a26ae8f03a83.jpg","../assets/study-4.e7aafa7b1946.jpg"]
+const $=id=>document.getElementById(id),cast=$('cast'),shot=$('shot'),slider=$('slider')
+const tabButtons=Array.from(document.querySelectorAll('.tabs button')),film=$('film')
+const ratio=n=>(Math.round((n+.00001)*100)/100).toFixed(2)
+for(const row of people)cast.add(new Option(row.id+'　'+row.name,row.id))
+let sequence=0
+function split(value){
+ let v=+value
+ slider.value=v
+ shot.style.setProperty('--x',v+'%')
+ $('line').hidden=!v||v===100
+ const space=shot.clientWidth>=611?108:84
+ $('oldLabel').hidden=v*shot.clientWidth<space*100
+ $('nowLabel').hidden=(100-v)*shot.clientWidth<space*100
+ slider.setAttribute('aria-valuetext','前稿 '+v+'%，今稿 '+(100-v)+'%')
+ for(const b of document.querySelectorAll('[data-pos]'))b.setAttribute('aria-pressed',String(+b.dataset.pos===v||(+b.dataset.pos===29&&v>0&&v<100)))
+}
+async function show(row){
+ const token=++sequence
+ cast.value=row.id
+ $('code').textContent=row.id
+ $('location').textContent=row.loc
+ $('who').textContent=row.name
+ $('story').textContent=row.desc
+ $('ratioOld').textContent=ratio(row.a)
+ $('ratioNew').textContent=ratio(row.b)
+ $('enter').href='../#'+row.view
+ $('walk').hidden=!row.walk
+ $('walk').href='../#walk'+row.id
+ $('full').href=row.pics[1]
+ for(const a of $('picks').querySelectorAll('a')){
+  if(a.hash==='#'+row.id)a.setAttribute('aria-current','true')
+  else a.removeAttribute('aria-current')
+ }
+ $('retry').hidden=true;$('load').hidden=false;$('loadText').textContent='正在展开画页'
+ shot.setAttribute('aria-busy','true')
+ split(slider.value)
+ const images=[$('old'),$('now')]
+ for(const [i,img] of images.entries()){
+  img.alt=row.name+(i?' · 今稿':' · 前稿')
+  img.src=row.pics[i]
+ }
+ try{
+  await Promise.all(images.map(img=>img.decode()))
+  if(token!==sequence)return
+  $('load').hidden=true;shot.setAttribute('aria-busy','false')
+ }catch(e){
+  if(token!==sequence)return
+  $('loadText').textContent='这组画面还没有载入。'
+  $('retry').hidden=false
+ }
+}
+function select(id){
+ const next=people.find(row=>row.id===id)||people[0]
+ history.replaceState(null,'','#'+next.id)
+ show(next)
+}
+function step(n){select(people[(cast.selectedIndex+n+people.length)%people.length].id)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+cast.onchange=()=>select(cast.value)
+$('retry').onclick=()=>select(cast.value)
+slider.oninput=()=>split(slider.value)
+for(const b of document.querySelectorAll('[data-pos]'))b.onclick=()=>split(b.dataset.pos)
+for(const a of $('picks').querySelectorAll('a[href^="#"]'))a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault();select(a.hash.slice(1))
+}
+window.addEventListener('resize',()=>split(slider.value))
+window.addEventListener('keydown',e=>{
+ if(e.target.closest('input,select,video,details')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+})
+const captions=[
+ ['抱卷入阁','看《韩熙载夜宴图》清吹一段里侧立的女子。发髻下露出一截颈线，束带收住上衣，长裙一直垂到脚面。'],
+ ['转身看衣线','从侧面看，下颏与衣领之间留出空隙，手肘落在书册下方。腰带以下，裙子顺着膝头垂落。'],
+ ['南桥送伞','伞柄握在身侧，执伞的衣袖随手腕抬起。从伞下露出的脖颈往下看，腰线与裙褶都落得更清楚了。'],
+ ['南桥挑水','从扁担落肩的地方看下去，窄袖、绑腿和绳鞋依次收紧。量身时要先把斗笠的高度撇开。'],
+ ['长卷人间','先看抱卷人转身，再到南桥看挑水、点梅和送伞。最后两稿同刻下阶，裙褶随抬膝起落。']
+]
+function page(i,play=false){
+ const isFilm=i===4
+ if(!isFilm)film.pause()
+ $('largePlate').hidden=isFilm;film.hidden=!isFilm
+ if(isFilm){if(play)film.play().catch(()=>{})}
+ else{
+  $('studyImg').src=plates[i];$('largePlate').href=plates[i]
+  $('studyImg').alt=captions[i][0]+' · 前稿、今稿与画中人'
+ }
+ $('plateTitle').textContent=captions[i][0];$('studyText').textContent=captions[i][1]
+ tabButtons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+}
+tabButtons.forEach((b,i)=>b.onclick=()=>page(i,true))
+$('study').ontoggle=()=>{
+ if(!$('study').open)film.pause()
+ else if(!tabButtons.some(b=>b.getAttribute('aria-pressed')==='true'))page(0)
+}
+function study(i,play){
+ $('study').open=true;page(i,play)
+ requestAnimationFrame(()=>$('study').scrollIntoView({block:'start'}))
+}
+for(const [id,i] of [['plateLink',0],['playClip',4]])$(id).onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault();study(i,i===4)
+}
+function route(){
+ const key=location.hash.slice(1)
+ const row=people.find(q=>q.id===key)
+ show(row||people[0])
+ if(key==='study'||key==='film')study(key==='film'?4:0,false)
+}
+window.addEventListener('hashchange',route)
+route()
+</script>
+</body>
+</html>
